@@ -1,0 +1,114 @@
+.yqd-badge {
+  margin: 8px 4px 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  box-sizing: border-box;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 1.3rem;
+  line-height: 1.4;
+
+  /* ライトテーマ（既定） */
+  background: rgba(0, 0, 0, 0.05);
+  color: #0f0f0f;
+}
+
+.yqd-main {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.yqd-played {
+  font-weight: 700;
+}
+
+.yqd-sep,
+.yqd-pct,
+.yqd-sub {
+  color: #606060;
+}
+
+.yqd-total {
+  font-weight: 500;
+}
+
+.yqd-pct {
+  margin-left: auto;
+  font-size: 1.1rem;
+}
+
+.yqd-progress {
+  margin-top: 6px;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.yqd-bar {
+  height: 100%;
+  width: 0;
+  background: #ff0033;
+  transition: width 0.3s ease;
+}
+
+.yqd-sub {
+  margin-top: 4px;
+  font-size: 1.1rem;
+}
+
+/* ダークテーマ: YouTube は <html> に dark 属性を付与する。
+   prefers-color-scheme もフォールバックとして併用。 */
+html[dark] .yqd-badge,
+ytd-app[darker-dark-theme] .yqd-badge {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f1f1;
+}
+
+html[dark] .yqd-sep,
+html[dark] .yqd-pct,
+html[dark] .yqd-sub,
+ytd-app[darker-dark-theme] .yqd-sep,
+ytd-app[darker-dark-theme] .yqd-pct,
+ytd-app[darker-dark-theme] .yqd-sub {
+  color: #aaaaaa;
+}
+
+html[dark] .yqd-progress,
+ytd-app[darker-dark-theme] .yqd-progress {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  .yqd-badge {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f1f1f1;
+  }
+
+  .yqd-sep,
+  .yqd-pct,
+  .yqd-sub {
+    color: #aaaaaa;
+  }
+
+  .yqd-progress {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* OS はダークだが YouTube をライト表示にしている場合は明示ライトを優先 */
+  html:not([dark]) .yqd-badge {
+    background: rgba(0, 0, 0, 0.05);
+    color: #0f0f0f;
+  }
+
+  html:not([dark]) .yqd-sep,
+  html:not([dark]) .yqd-pct,
+  html:not([dark]) .yqd-sub {
+    color: #606060;
+  }
+
+  html:not([dark]) .yqd-progress {
+    background: rgba(0, 0, 0, 0.1);
+  }
+}

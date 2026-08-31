@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Queue Duration",
+  "version": "1.0.0",
+  "description": "YouTube のキューに『再生済み時間 / 総再生時間』を表示します。",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
