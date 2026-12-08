@@ -38,12 +38,23 @@
     );
   }
 
+  // 時間バッジの候補セレクタ。YouTube はクラス名をたびたび変えるので、
+  // 新しいもの → 古いものの順に試し、時間として解釈できる最初の値を使う。
+  const DURATION_SELECTORS = [
+    'ytd-thumbnail-overlay-time-status-renderer .ytBadgeShapeText',
+    '.ytdThumbnailOverlayTimeStatusRendererText',
+    'ytd-thumbnail-overlay-time-status-renderer #text',
+    '.badge-shape-wiz__text',
+    '.ytBadgeShapeText',
+  ];
+
   function getItemDurationText(item) {
-    const el =
-      item.querySelector('ytd-thumbnail-overlay-time-status-renderer #text') ||
-      item.querySelector('.badge-shape-wiz__text') ||
-      item.querySelector('#text.ytd-thumbnail-overlay-time-status-renderer');
-    return el ? el.textContent : null;
+    for (const sel of DURATION_SELECTORS) {
+      for (const el of item.querySelectorAll(sel)) {
+        if (parseDuration(el.textContent) != null) return el.textContent;
+      }
+    }
+    return null;
   }
 
   function computePanel(panel) {
