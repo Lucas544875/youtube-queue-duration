@@ -38,6 +38,24 @@
     );
   }
 
+  // 再生中の動画の尺。MSE の video.duration は読み込み途中で
+  // 暫定値（例: 36000 秒 = 10:00:00）になることがあるため、
+  // プレーヤー API の getDuration() を優先し、極端な値は無視する。
+  function getPlayingDuration(video) {
+    const player = document.querySelector('#movie_player');
+    const candidates = [];
+    if (player && typeof player.getDuration === 'function') {
+      try {
+        candidates.push(player.getDuration());
+      } catch (e) {}
+    }
+    if (video) candidates.push(video.duration);
+    for (const d of candidates) {
+      if (isFinite(d) && d > 0 && d < 36000) return d;
+    }
+    return null;
+  }
+
   function getItemDurationText(item) {
     const selectors = [
       'ytd-thumbnail-overlay-time-status-renderer #text',
@@ -89,14 +107,8 @@
 
     // 再生中の項目はバッジが「再生中」表示になり時間を読めないため、
     // プレーヤーの動画尺で補完する。
-    if (
-      selectedIndex >= 0 &&
-      durations[selectedIndex] == null &&
-      video &&
-      isFinite(video.duration) &&
-      video.duration > 0
-    ) {
-      durations[selectedIndex] = video.duration;
+    if (selectedIndex >= 0 && durations[selectedIndex] == null) {
+      durations[selectedIndex] = getPlayingDuration(video);
     }
 
     let total = 0;
