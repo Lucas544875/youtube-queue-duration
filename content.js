@@ -39,35 +39,11 @@
   }
 
   function getItemDurationText(item) {
-    const selectors = [
-      'ytd-thumbnail-overlay-time-status-renderer #text',
-      '#text.ytd-thumbnail-overlay-time-status-renderer',
-      '.badge-shape-wiz__text',
-      'yt-thumbnail-badge-view-model .yt-badge-shape__text',
-      '.yt-badge-shape__text',
-      'badge-shape .yt-core-attributed-string',
-      '#time-status #text',
-      'ytd-thumbnail-overlay-time-status-renderer',
-    ];
-    for (const sel of selectors) {
-      for (const el of item.querySelectorAll(sel)) {
-        const text = el.textContent;
-        if (parseDuration(text) != null) return text;
-      }
-    }
-    // フォールバック: サムネイル内の全要素から時間表記のテキストを探す
-    const thumb = item.querySelector('#thumbnail') || item;
-    for (const el of thumb.querySelectorAll('*')) {
-      if (el.children.length > 0) continue;
-      const text = el.textContent;
-      if (text && /^\s*\d{1,2}(:\d{2}){1,2}\s*$/.test(text)) return text;
-    }
-    // aria-label（例: "12:34"）を持つ要素
-    for (const el of thumb.querySelectorAll('[aria-label]')) {
-      const label = el.getAttribute('aria-label');
-      if (label && /^\s*\d{1,2}(:\d{2}){1,2}\s*$/.test(label)) return label;
-    }
-    return null;
+    const el =
+      item.querySelector('ytd-thumbnail-overlay-time-status-renderer #text') ||
+      item.querySelector('.badge-shape-wiz__text') ||
+      item.querySelector('#text.ytd-thumbnail-overlay-time-status-renderer');
+    return el ? el.textContent : null;
   }
 
   function computePanel(panel) {
